@@ -19,7 +19,7 @@ resume: ""          # file name of your resume, e.g. "resume.pdf" (upload it to 
 #     items: "Skill, skill, skill"
 
 # Visitor counts: your GoatCounter code, the first part of your GoatCounter address. "" turns it off.
-goatcounter: ""
+goatcounter: "edenhk"
 
 # Change to true when you are ready for Google to list the site.
 show_in_search: true
