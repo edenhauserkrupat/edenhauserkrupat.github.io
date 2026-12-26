@@ -47,5 +47,6 @@
 if (matchMedia('(prefers-reduced-motion: reduce)').matches)
   document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 </script>
-</body>
+{% if site.goatcounter and site.goatcounter != "" %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="{{ '/assets/count.js' | relative_url }}"></script>
+{% endif %}</body>
 </html>
