@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edenhauserkrupat.github.io/sitemap.xml

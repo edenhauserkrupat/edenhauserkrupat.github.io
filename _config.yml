@@ -1,0 +1,40 @@
+# SITE SETTINGS
+# Keep the quotation marks. Leave a line as "" to hide that item from the site.
+
+name: "Eden Hauser-Krupat"
+headline: "Hi! I'm an MASc student at Queen's University studying mechanical engineering. My research is in electronics-free pneumatic controllers for soft robotics.
+
+This is my portfolio, where I highlight my favourite projects that I've worked on. Enjoy!"
+detail: ""          # optional smaller line under your intro
+hero_image: ""      # photo or video for the top of the homepage (upload it to media/home)
+
+email: "e.hauserkrupat@queensu.ca"
+linkedin: "https://www.linkedin.com/in/eden-hauser-krupat-99ab3522b/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B95s8LKDgT5OvDGLDEY2LCw%3D%3D"        # full address, starting with https://
+github: ""          # full address, starting with https://
+resume: ""          # file name of your resume, e.g. "resume.pdf" (upload it to the media folder)
+
+# Skills shown under your projects. To use them, delete the # at the start of each line below.
+# skills:
+#   - group: "Skill group"
+#     items: "Skill, skill, skill"
+
+# Change to true when you are ready for Google to list the site.
+show_in_search: true
+
+# The code Google gives you to prove the site is yours.
+google_verification: ""
+
+# ---- You don't need to touch anything below this line ----
+title: "Portfolio"
+url: "https://edenhauserkrupat.github.io"
+baseurl: ""
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "about.md" }
+    values: { layout: page }
+exclude: [README.md]

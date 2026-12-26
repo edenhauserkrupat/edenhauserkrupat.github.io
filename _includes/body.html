@@ -1,0 +1,31 @@
+{%- comment -%}
+Turns ![caption](file) into a captioned photo or video from this page's media folder.
+If a photo sits directly under (or above) text with no blank line between them, the text and the photo are separated into their own paragraphs, so the text always flows normally.
+{%- endcomment -%}
+{%- assign parts = include.html | split: '<img src="' -%}
+{%- assign open = false -%}
+{%- for part in parts -%}
+{%- if forloop.first -%}{%- assign rest = part -%}{%- else -%}
+{%- assign file = part | split: '"' | first -%}
+{%- assign alt = part | split: 'alt="' -%}{%- assign alt = alt[1] | split: '"' | first -%}
+{%- assign tag = part | split: '/>' | first | append: '/>' -%}
+{%- assign rest = part | remove_first: tag -%}
+<span class="figure">{% include media.html file=file folder=include.folder alt=alt %}{% if alt and alt != "" %}<span class="caption">{{ alt }}</span>{% endif %}</span>
+{%- assign lead = rest | split: '</p>' | first | strip -%}
+{%- if open and lead != "" %}</p>
+<p>{% endif -%}
+{%- endif -%}
+{{ rest }}
+{%- assign tail = rest | strip -%}
+{%- assign bits = tail | split: '<p>' -%}
+{%- assign last_bit = bits | last | strip -%}
+{%- assign ending = tail | slice: -3, 3 -%}
+{%- if ending == '<p>' -%}{%- assign open = true -%}
+{%- elsif tail == "" -%}
+{%- elsif last_bit contains '</p>' or last_bit contains '<li>' -%}{%- assign open = false -%}
+{%- else -%}
+{%- if bits.size > 1 -%}{%- assign open = true -%}{%- endif -%}
+{%- if open and forloop.last == false %}</p>
+<p>{% endif -%}
+{%- endif -%}
+{%- endfor -%}

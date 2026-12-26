@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.name | escape }}</title>
+<meta name="description" content="{{ page.summary | default: site.headline | escape }}">
+{% unless site.show_in_search %}<meta name="robots" content="noindex">{% endunless %}
+{% if site.google_verification and site.google_verification != "" %}<meta name="google-site-verification" content="{{ site.google_verification }}">
+{% endif %}<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+{% if page.layout == "project" and page.cover and page.cover != "" %}{% assign pf = page.path | split: '/' | last | replace: '.md', '' %}{% assign share = '/media/' | append: pf | append: '/' | append: page.cover %}{% else %}{% assign share = '/assets/share.jpg' %}{% endif %}<meta property="og:type" content="website">
+<meta property="og:title" content="{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.name | escape }}">
+<meta property="og:description" content="{{ page.summary | default: site.headline | strip_newlines | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ share | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+{% capture contact %}{% include contact.html %}{% endcapture %}{% assign contact = contact | strip %}
+{% if page.url == "/" or page.url == "/index.html" %}{% assign home = true %}{% else %}{% assign home = false %}{% endif %}
+<div class="frame">
+<header class="rail"><div class="stick">
+  {% if home %}<h1 class="who">{{ site.name }}</h1>{% else %}<p class="who"><a href="{{ '/' | relative_url }}">{{ site.name }}</a></p>{% endif %}
+  <nav aria-label="Main">
+    <a href="{{ '/' | relative_url }}"{% if home %} aria-current="page"{% endif %}>Projects</a>
+    <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+  </nav>
+  {% if home %}
+  {% capture nl %}
+{% endcapture %}<div class="bio"><p>{{ site.headline | replace: nl, "</p><p>" }}</p>{% if site.detail and site.detail != "" %}<p>{{ site.detail }}</p>{% endif %}</div>
+  {% endif %}
+  {% if page.layout == "project" %}
+  {% assign heads = content | split: '<h2 id="' %}
+  {% if heads.size > 2 %}<nav class="toc" aria-label="On this page"><ul>
+    {% for h in heads offset:1 %}{% assign id = h | split: '"' | first %}{% assign t = h | split: '</h2>' | first | split: '">' | last | strip_html %}<li><a href="#{{ id }}">{{ t }}</a></li>{% endfor %}
+  </ul></nav>{% endif %}
+  {% elsif contact != "" %}<ul class="contact">{{ contact }}</ul>{% endif %}
+</div></header>
+<main id="main">{{ content }}
+{% if page.layout == "project" and contact != "" %}<ul class="contact foot">{{ contact }}</ul>{% endif %}
+</main>
+</div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+</script>
+</body>
+</html>

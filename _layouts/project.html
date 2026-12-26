@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign folder = page.path | split: "/" | last | remove: ".md" %}
+<article>
+  <h1>{{ page.title }}</h1>
+  <p class="line">{{ page.summary }}</p>
+  <div class="cover{% if page.cover_whole %} whole{% endif %}">{% if page.cover and page.cover != "" %}{% include media.html file=page.cover folder=folder alt=page.title %}{% else %}<span class="empty">Cover photo or video goes here</span>{% endif %}</div>
+  {% if page.document and page.document != "" %}<p class="doc"><a href="{{ '/media/' | append: folder | append: '/' | append: page.document | relative_url }}" target="_blank" rel="noopener">{{ page.document_text | default: "View document (PDF)" }}</a></p>{% endif %}
+  {% if page.under_cover %}<div class="under">{% for f in page.under_cover %}<span class="figure">{% include media.html file=f folder=folder alt="" %}</span>{% endfor %}</div>{% if page.under_cover_caption and page.under_cover_caption != "" %}<p class="caption">{{ page.under_cover_caption }}</p>{% endif %}{% endif %}
+  <div class="cols">
+    <div class="prose{% if page.same_size %} even{% endif %}"{% if page.same_size and page.same_size != true %} style="--shape:{{ page.same_size }}"{% endif %}>{% include body.html html=content folder=folder %}</div>
+    {% capture facts %}{% if page.role and page.role != "" %}<div><dt>My role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      {% if page.when and page.when != "" %}<div><dt>When</dt><dd>{{ page.when }}</dd></div>{% endif %}
+      {% if page.tools and page.tools != "" %}<div><dt>Built with</dt><dd>{{ page.tools }}</dd></div>{% endif %}{% endcapture %}{% assign facts = facts | strip %}
+    {% if facts != "" %}<dl class="facts">{{ facts }}</dl>{% endif %}
+  </div>
+</article>
+{% assign all = site.projects | sort: "order" %}
+{% if all.size > 1 %}
+<nav class="others" aria-label="Other projects"><ul>{% for p in all %}{% if p.url != page.url %}<li><a href="{{ p.url | relative_url }}"><span class="name">{{ p.title }}</span><span class="sum">{{ p.summary }}</span></a></li>{% endif %}{% endfor %}</ul></nav>
+{% endif %}

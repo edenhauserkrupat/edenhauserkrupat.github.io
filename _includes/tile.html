@@ -1,0 +1,6 @@
+{%- assign p = include.project -%}
+{%- assign folder = p.path | split: "/" | last | remove: ".md" -%}
+<a class="tile" href="{{ p.url | relative_url }}">
+  <span class="shot{% if p.cover_whole %} whole{% endif %}">{% if p.cover and p.cover != "" %}{% include media.html file=p.cover folder=folder alt="" tile=true %}{% else %}<span class="empty">Cover photo or video goes here</span>{% endif %}</span>
+  <span class="words"><span class="name">{{ p.title }}</span><span class="sum">{{ p.summary }}</span>{% if p.tools and p.tools != "" %}<span class="tools">{{ p.tools }}</span>{% endif %}<span class="go">View project</span></span>
+</a>

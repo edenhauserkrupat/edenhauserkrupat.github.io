@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% assign all = site.projects | sort: "order" %}
+<h2 class="sr">Projects</h2>
+{% if site.hero_image and site.hero_image != "" %}<div class="lead">{% include media.html file=site.hero_image folder="home" alt="" tile=true %}</div>{% endif %}
+<div class="two">{% for project in all %}{% include tile.html project=project %}{% endfor %}</div>
+{% if site.skills and site.skills.size > 0 %}
+<section class="skills">
+  <h2>Skills</h2>
+  <dl>{% for s in site.skills %}<div><dt>{{ s.group }}</dt><dd>{{ s.items }}</dd></div>{% endfor %}</dl>
+</section>
+{% endif %}

@@ -1,0 +1,8 @@
+{%- assign low = include.file | downcase -%}
+{%- if include.file contains "://" -%}{%- assign url = include.file -%}
+{%- else -%}{%- assign url = "/media/" | append: include.folder | append: "/" | append: include.file | relative_url -%}{%- assign stamp = site.time | date: '%s' -%}{%- assign url = url | append: '?v=' | append: stamp -%}{%- endif -%}
+{%- if low contains ".mp4" or low contains ".mov" or low contains ".webm" or low contains ".m4v" -%}
+<video src="{{ url }}" autoplay muted loop playsinline {% unless include.tile %}controls{% endunless %} aria-label="{{ include.alt }}"></video>
+{%- else -%}
+<img src="{{ url }}" alt="{{ include.alt }}">
+{%- endif -%}
